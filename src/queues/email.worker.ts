@@ -57,7 +57,7 @@ async function processEmailJob(job: Job<EmailJobData>): Promise<void> {
       break;
 
     case "weekly-digest-campaign": {
-      const apiUrl = (process.env.API_URL || "https://back-feeti.onrender.com").replace(/\/$/, "");
+      const apiUrl = (process.env.API_URL || "https://back-feeti-tbbh.onrender.com").replace(/\/$/, "");
       const [recipients, content] = await Promise.all([
         weeklyDigestService.resolveAudience(),
         weeklyDigestService.buildContent(),

@@ -148,11 +148,11 @@ model Event {
   promotionStartDate DateTime?
   promotionEndDate   DateTime?
   promotionPurchases PromotionPurchase[]
-  // Page événement publique ({slug}.feeti.io)
+  // Page événement publique ({slug}.feetistore.com)
   eventPage          EventPage?
 }
 
-// ─── Pages événement (sous-domaines {slug}.feeti.io) ─────────────────────────
+// ─── Pages événement (sous-domaines {slug}.feetistore.com) ─────────────────────────
 // Statut propre à la page, distinct de Event.status (modération admin) :
 // une page n'est visible que si la page est published/paused ET l'événement published.
 enum EventPageStatus {

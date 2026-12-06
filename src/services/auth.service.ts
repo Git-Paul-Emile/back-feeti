@@ -15,8 +15,12 @@ function omitPassword<T extends { passwordHash?: string }>(user: T) {
   return rest;
 }
 
+/**
+ * L'inscription publique avec le rôle admin n'est possible que si ENABLE_ADMIN_SIGNUP vaut
+ * explicitement "true" (environnements de test). Toute autre valeur, ou son absence, la refuse.
+ */
 function assertAdminSignupEnabled(role: Role | undefined) {
-  if (role === "admin" && process.env.ENABLE_ADMIN_SIGNUP === "false") {
+  if (role === "admin" && process.env.ENABLE_ADMIN_SIGNUP !== "true") {
     throw new AppError("L'inscription administrateur est désactivée", StatusCodes.FORBIDDEN);
   }
 }

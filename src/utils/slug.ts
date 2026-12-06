@@ -1,5 +1,5 @@
 /**
- * Règles de slug des pages événement ({slug}.feeti.io).
+ * Règles de slug des pages événement ({slug}.feetistore.com).
  * Un slug est un label DNS : 3 à 40 caractères, [a-z0-9-], ni tiret initial/final ni double tiret.
  */
 
@@ -17,6 +17,8 @@ export const RESERVED_SLUGS = new Set([
   "pay", "payment", "paiement", "checkout", "secure", "security", "ftp", "vpn", "git", "ci",
   "feeti", "feetiplay", "feetistore", "feeti-play", "feeti-store", "ticket", "tickets", "billet",
   "billets", "events", "event", "evenement", "evenements", "official", "officiel", "root", "system",
+  // Sous-domaines des produits Fééti (FEETI-SPEC-DNS-001)
+  "blog-admin", "store-admin", "play-admin", "access", "acces", "na", "na-feeti",
 ]);
 
 export type SlugValidation = { valid: true } | { valid: false; reason: string };

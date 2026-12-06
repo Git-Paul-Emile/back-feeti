@@ -12,10 +12,10 @@ import {
 
 // ─── Configuration ───────────────────────────────────────────────────────────
 
-const ROOT_DOMAIN = () => process.env.EVENT_PAGES_ROOT_DOMAIN || "feeti.io";
+const ROOT_DOMAIN = () => process.env.EVENT_PAGES_ROOT_DOMAIN || "feetistore.com";
 /** Modèle d'URL publique ; en local : http://{slug}.localhost:3100 */
 const PAGE_URL_TEMPLATE = () => process.env.EVENT_PAGES_URL_TEMPLATE || `https://{slug}.${ROOT_DOMAIN()}`;
-const STORE_URL = () => (process.env.FRONT_URL || "https://feeti.io").replace(/\/$/, "");
+const STORE_URL = () => (process.env.FRONT_URL || "https://www.feetistore.com").replace(/\/$/, "");
 const PLAY_URL = () => (process.env.FEETIPLAY_URL || "").replace(/\/$/, "");
 /** Décalage horaire des champs Event.date/time (saisis en heure locale). */
 const EVENT_TZ_OFFSET = () => process.env.EVENT_TIMEZONE_OFFSET || "+01:00";

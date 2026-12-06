@@ -29,7 +29,7 @@ async function main() {
   console.log(`[weekly-digest] Contenu : ${content.topEvents.length} top events, ${content.mustSee.length} "à ne pas rater", ${content.liveEvents.length} live streaming, replay ${content.replay ? "disponible" : "absent"}, ${content.dealsCount} bons plans actifs.`);
 
   const subscriber = await newsletterRepository.subscribe(testEmail, "test");
-  const apiUrl = (process.env.API_URL || "https://back-feeti.onrender.com").replace(/\/$/, "");
+  const apiUrl = (process.env.API_URL || "https://back-feeti-tbbh.onrender.com").replace(/\/$/, "");
   const unsubscribeUrl = `${apiUrl}/api/newsletter/unsubscribe/${subscriber.unsubscribeToken}`;
 
   console.log(`[weekly-digest] Envoi à ${testEmail}...`);

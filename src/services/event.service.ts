@@ -92,7 +92,7 @@ export const eventService = {
       logger.error(`Erreur sync Firestore pour event ${event.id}:`, err);
     });
 
-    // Page événement publique ({slug}.feeti.io), créée en brouillon.
+    // Page événement publique ({slug}.feetistore.com), créée en brouillon.
     // Non bloquant : un échec n'empêche pas la création de l'événement
     // (la page est recréée à la première ouverture du back-office).
     await eventPageService.ensurePageForEventSafe(event.id, event.title);

@@ -145,7 +145,7 @@ export const sendWeeklyDigestEmail = controllerWrapper(async (req: Request, res:
       newsletterRepository.subscribe(testEmail, "test"),
       weeklyDigestService.buildContent(),
     ]);
-    const apiUrl = (process.env.API_URL || "https://back-feeti.onrender.com").replace(/\/$/, "");
+    const apiUrl = (process.env.API_URL || "https://back-feeti-tbbh.onrender.com").replace(/\/$/, "");
     await emailService.sendWeeklyDigest(testEmail, {
       content,
       unsubscribeUrl: `${apiUrl}/api/newsletter/unsubscribe/${subscriber.unsubscribeToken}`,

@@ -18,7 +18,7 @@ const env = {
   FIRESTORE_SYNC_ENABLED: "false",
   PORT: process.env.PORT || "8010",
   FRONT_URL: process.env.FRONT_URL || "http://localhost:3005",
-  EVENT_PAGES_ROOT_DOMAIN: process.env.EVENT_PAGES_ROOT_DOMAIN || "feeti.io",
+  EVENT_PAGES_ROOT_DOMAIN: process.env.EVENT_PAGES_ROOT_DOMAIN || "feetistore.com",
   EVENT_PAGES_URL_TEMPLATE: process.env.EVENT_PAGES_URL_TEMPLATE || "http://{slug}.localhost:3100",
 };
 

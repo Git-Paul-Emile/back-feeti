@@ -12,6 +12,7 @@ import uploadRouter from "../routes/upload.routes.js";
 import ticketRouter from "../routes/ticket.routes.js";
 import adminRouter from "../routes/admin.routes.js";
 import categoryRouter from "../routes/category.routes.js";
+import seoRouter from "../routes/seo.routes.js";
 import countryRouter from "../routes/country.routes.js";
 import dealRouter from "../routes/deal.routes.js";
 import dealCategoryRouter from "../routes/dealCategory.routes.js";
@@ -45,7 +46,7 @@ const buildLocalhostOrigins = (startPort: number, count: number) =>
 const configuredFrontUrl = process.env.FRONT_URL || 'http://localhost:3000';
 const configuredFeetiPlayUrl = process.env.FEETIPLAY_URL || 'http://localhost:5173';
 
-// Origines supplémentaires via env, séparées par des virgules (ex: EXTRA_ALLOWED_ORIGINS=https://feeti.io,https://www.feeti.io)
+// Origines supplémentaires via env, séparées par des virgules (ex: EXTRA_ALLOWED_ORIGINS=https://feetistore.com,https://feetiplay.com)
 const extraOrigins = (process.env.EXTRA_ALLOWED_ORIGINS || '')
   .split(',')
   .map(o => o.trim())
@@ -62,7 +63,7 @@ export const allowedOrigins = [
 
 // Pages événement : https://{slug}.<EVENT_PAGES_ROOT_DOMAIN> et, en dev, http://{slug}.localhost:<port>
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const eventPagesRootDomain = process.env.EVENT_PAGES_ROOT_DOMAIN || "feeti.io";
+const eventPagesRootDomain = process.env.EVENT_PAGES_ROOT_DOMAIN || "feetistore.com";
 const eventPageOriginPatterns = [
   new RegExp(`^https://[a-z0-9-]{1,63}\\.${escapeRegExp(eventPagesRootDomain)}$`),
   ...(process.env.NODE_ENV?.trim() !== "production" ? [/^http:\/\/([a-z0-9-]{1,63}\.)?localhost:\d+$/] : []),
@@ -150,7 +151,9 @@ app.use('/api/establishment', establishmentRouter);
 // ─── Newsletter (inscription footer + désinscription) ────────────────────────
 app.use('/api/newsletter', newsletterRouter);
 app.use('/api/contact', contactRouter);
-// ─── Pages événement ({slug}.feeti.io) ───────────────────────────────────────
+// ─── SEO (sitemap) ───────────────────────────────────────────────────────────
+app.use('/api/seo', seoRouter);
+// ─── Pages événement ({slug}.feetistore.com) ─────────────────────────────────
 app.use('/api/public', publicEventPageRouter);
 app.use('/api/organizer/event-pages', organizerEventPageRouter);
 

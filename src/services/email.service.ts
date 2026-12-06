@@ -112,9 +112,9 @@ function getEmailProvider(): IEmailProvider {
 // (indépendante de FRONT_URL) car FRONT_URL vaut souvent http://localhost:3000
 // en dev — une adresse que Gmail/Outlook ne peuvent pas atteindre pour charger
 // l'image. EMAIL_LOGO_BASE_URL permet de la surcharger si besoin (staging...).
-const EMAIL_ASSET_BASE_URL = process.env.EMAIL_LOGO_BASE_URL || "https://front-feeti.vercel.app";
-const FRONT_URL = process.env.FRONT_URL || "https://front-feeti.vercel.app";
-const API_URL = process.env.API_URL || "https://back-feeti.onrender.com";
+const EMAIL_ASSET_BASE_URL = process.env.EMAIL_LOGO_BASE_URL || "https://www.feetistore.com";
+const FRONT_URL = process.env.FRONT_URL || "https://www.feetistore.com";
+const API_URL = process.env.API_URL || "https://back-feeti-tbbh.onrender.com";
 const LOGO_URL = `${EMAIL_ASSET_BASE_URL}/logo.png`;
 const LOGO_WHITE_URL = `${EMAIL_ASSET_BASE_URL}/logo%20blanc.png`;
 
@@ -228,7 +228,7 @@ function emailFooterSubscriber(recipientEmail?: string): string {
           <div style="background:#ffffff;display:inline-block;padding:10px 14px;border-radius:4px;">
             <img src="${LOGO_URL}" alt="Féeti" height="28" style="height:28px;width:auto;"/>
           </div>
-          <p style="margin:14px 0 0;color:#e5e7eb;font-size:12px;">promoteur@feeti.io | www.feeti.io</p>
+          <p style="margin:14px 0 0;color:#e5e7eb;font-size:12px;">promoteur@feeti.io | www.feetistore.com</p>
         </td>
         <td valign="top" style="color:#e5e7eb;font-size:12px;line-height:1.7;">
           <p style="margin:0;">Cet email a été envoyé à <span style="background:#f4d35e;color:#1f2937;padding:1px 8px;border-radius:3px;">${recipientEmail || "votre adresse"}</span>.</p>
@@ -242,7 +242,7 @@ function emailFooterSubscriber(recipientEmail?: string): string {
 function emailCopyright(): string {
   return `
   <tr><td style="background:#ffffff;padding:20px 40px;text-align:center;">
-    <p style="margin:0;color:${LINK_BLUE};font-size:13px;">${new Date().getFullYear()} © feeti.io propulsé avec Eroïste</p>
+    <p style="margin:0;color:${LINK_BLUE};font-size:13px;">${new Date().getFullYear()} © feetistore.com propulsé avec Eroïste</p>
   </td></tr>`;
 }
 
