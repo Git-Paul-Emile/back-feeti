@@ -10,7 +10,7 @@ const STATIC_PATHS = [
   "/", "/events", "/live", "/replay", "/deals", "/deals/list",
   "/leisure", "/leisure/hotels", "/leisure/restaurants", "/leisure/sports",
   "/leisure/envolee", "/leisure/loisirs", "/leisure/bar-night",
-  "/contact", "/legal/faq", "/legal/terms", "/legal/privacy", "/legal/cookies",
+  "/access", "/na-feeti", "/contact", "/legal/faq", "/legal/terms", "/legal/privacy", "/legal/cookies",
   "/legal/notice", "/legal/refund", "/legal/advertising",
 ];
 
