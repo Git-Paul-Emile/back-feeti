@@ -11,7 +11,7 @@ const STATIC_PATHS = [
   "/leisure", "/leisure/hotels", "/leisure/restaurants", "/leisure/sports",
   "/leisure/envolee", "/leisure/loisirs", "/leisure/bar-night",
   "/access", "/na-feeti", "/contact", "/legal/faq", "/legal/terms", "/legal/privacy", "/legal/cookies",
-  "/legal/notice", "/legal/refund", "/legal/advertising",
+  "/legal/notice", "/legal/refund", "/legal/advertising", "/legal/loyalty",
 ];
 
 // Public — sitemap XML, servi sous https://www.feetistore.com/sitemap.xml (réécriture Vercel).
