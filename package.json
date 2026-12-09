@@ -16,7 +16,8 @@
     "generate": "npx prisma generate",
     "migrate": "npx prisma migrate dev",
     "seed": "tsx prisma/seed.ts",
-    "seed:promotions": "tsx prisma/seedPromotions.ts"
+    "seed:promotions": "tsx prisma/seedPromotions.ts",
+    "admin:bootstrap": "tsx scripts/bootstrap-super-admin.ts"
   },
   "keywords": [],
   "author": "",
