@@ -13,10 +13,16 @@ import { seedBlogPosts } from './seeds/blogPostSeeder.js';
 import { seedDeliveryZones } from './seeds/deliveryZoneSeeder.js';
 import { seedDeliveryCities } from './seeds/deliveryCitySeeder.js';
 import { seedPromotions } from './seeds/promotionSeeder.js';
+import { seedSuperAdmin } from './seeds/superAdminSeeder.js';
 
 const prisma = new PrismaClient();
 
 async function main() {
+  // Ce seed crée des comptes de test aux mots de passe connus : jamais en production.
+  // En production, seul « npm run seed:super-admin » doit être lancé.
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Seed de démonstration refusé en production. Utilisez npm run seed:super-admin.');
+  }
   console.log('🌱 Démarrage du seeding...');
 
   await seedCountries(prisma);
@@ -37,6 +43,9 @@ async function main() {
   // Sans cette étape, le hero slider (pack OR), l'ArgentSlider et la section
   // « Événements à la une » (pack BRONZE) restent VIDES sur la page d'accueil.
   await seedPromotions(prisma);
+
+  // Super administrateur (si SUPER_ADMIN_EMAIL / SUPER_ADMIN_PASSWORD sont définis dans .env)
+  await seedSuperAdmin();
 
   console.log('');
   console.log('🎉 Seeding terminé !');

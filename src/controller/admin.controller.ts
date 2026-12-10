@@ -10,6 +10,8 @@ import { emailService } from "../services/email.service.js";
 import { feetiPlaySyncService } from "../services/feetiPlaySync.service.js";
 import { transactionService } from "../services/transaction.service.js";
 import { logger } from "../utils/logger.js";
+import { adminUserService, assertCanAssignRole, firebaseIdentityProvider } from "../services/adminUser.service.js";
+import type { CreateUserByAdminInput } from "../validators/adminUser.validator.js";
 
 // GET /api/admin/countries — returns ALL countries (including inactive)
 export const getAllCountriesAdmin = controllerWrapper(async (_req: Request, res: Response) => {
@@ -66,25 +68,27 @@ export const getAllUsers = controllerWrapper(async (_req: Request, res: Response
 // PATCH /api/admin/users/:id/role
 export const updateUserRole = controllerWrapper(async (req: Request, res: Response) => {
   const id = String(req.params.id);
-  const { role } = req.body as { role: string };
-  const validRoles = ["user", "organizer", "moderator", "admin", "super_admin"];
-  if (!validRoles.includes(role)) {
-    throw new AppError("Rôle invalide", StatusCodes.BAD_REQUEST);
+  const { role } = req.body as { role: string }; // validé par updateUserRoleSchema
+  if (id === req.user!.userId) {
+    throw new AppError("Vous ne pouvez pas modifier votre propre rôle", StatusCodes.BAD_REQUEST);
   }
   const user = await prisma.user.findUnique({ where: { id } });
   if (!user) throw new AppError("Utilisateur introuvable", StatusCodes.NOT_FOUND);
 
-  // Prevent demoting other super_admins unless you are super_admin
-  const actorRole = req.user!.role;
-  if (user.role === "super_admin" && actorRole !== "super_admin") {
-    throw new AppError("Impossible de modifier un super administrateur", StatusCodes.FORBIDDEN);
-  }
+  // Attribuer un rôle d'administration, ou modifier un administrateur : super administrateur uniquement.
+  assertCanAssignRole(req.user!.role, role, user.role);
 
   const updated = await prisma.user.update({
     where: { id },
     data: { role: role as Role },
     select: { id: true, name: true, email: true, role: true },
   });
+  if (user.firebaseUid) {
+    await firebaseIdentityProvider.setRoleClaim(user.firebaseUid, updated.role).catch((err) => {
+      logger.warn(`[admin] Rôle Firebase non mis à jour pour ${id}: ${err instanceof Error ? err.message : err}`);
+    });
+  }
+  logger.info(`[admin] Rôle de ${id} : ${user.role} → ${updated.role} (par ${req.user!.userId})`);
   res.status(StatusCodes.OK).json(jsonResponse({ status: "success", message: "Rôle mis à jour", data: updated }));
 });
 
@@ -98,14 +102,30 @@ export const deleteUser = controllerWrapper(async (req: Request, res: Response) 
   if (!user) throw new AppError("Utilisateur introuvable", StatusCodes.NOT_FOUND);
 
   if (user.role === "super_admin") throw new AppError("Impossible de supprimer un super administrateur", StatusCodes.FORBIDDEN);
+  // Supprimer un modérateur ou un administrateur : super administrateur uniquement.
+  assertCanAssignRole(req.user!.role, user.role, user.role);
 
   // Delete related data first
   await prisma.ticket.deleteMany({ where: { userId: id } });
   await prisma.ticket.deleteMany({ where: { event: { organizerId: id } } });
   await prisma.event.deleteMany({ where: { organizerId: id } });
   await prisma.user.delete({ where: { id } });
+  // Le compte de connexion Firebase est supprimé aussi, sinon l'e-mail resterait bloqué.
+  if (user.firebaseUid) {
+    await firebaseIdentityProvider.deleteUser(user.firebaseUid).catch((err) => {
+      logger.warn(`[admin] Compte Firebase non supprimé pour ${id}: ${err instanceof Error ? err.message : err}`);
+    });
+  }
+  logger.info(`[admin] Utilisateur ${id} (${user.role}) supprimé par ${actorId}`);
 
   res.status(StatusCodes.OK).json(jsonResponse({ status: "success", message: "Utilisateur supprimé" }));
+});
+
+// POST /api/admin/users — création d'un compte depuis le back-office (connexion Firebase + profil).
+export const createUserByAdmin = controllerWrapper(async (req: Request, res: Response) => {
+  const user = await adminUserService.createUser(req.user!.role, req.body as CreateUserByAdminInput);
+  logger.info(`[admin] Compte ${user.id} (${user.role}) créé par ${req.user!.userId}`);
+  res.status(StatusCodes.CREATED).json(jsonResponse({ status: "success", message: "Compte créé", data: user }));
 });
 
 // GET /api/admin/events

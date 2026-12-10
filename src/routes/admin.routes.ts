@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { authenticate, requireRole } from "../middlewares/authenticate.js";
-import { getAllUsers, updateUserRole, deleteUser, updateEventStatus, getAllAdminEvents, getTicketsStats, getAdminTickets, getRefundRequests, decideRefund, getAllCountriesAdmin, updateEventPromotion, getPromotionSlots, updateLeisurePromotion, getLeisurePromotionSlots, getAdminPromotions, getAdminPromotionStats, deactivatePromotion, getAdminPackConfigs, updatePackConfig, getDealPromotionSlots, updateDealPromotion } from "../controller/admin.controller.js";
+import { getAllUsers, createUserByAdmin, updateUserRole, deleteUser, updateEventStatus, getAllAdminEvents, getTicketsStats, getAdminTickets, getRefundRequests, decideRefund, getAllCountriesAdmin, updateEventPromotion, getPromotionSlots, updateLeisurePromotion, getLeisurePromotionSlots, getAdminPromotions, getAdminPromotionStats, deactivatePromotion, getAdminPackConfigs, updatePackConfig, getDealPromotionSlots, updateDealPromotion } from "../controller/admin.controller.js";
 import { createDeal, updateDeal, deleteDeal, getAllDealsAdmin } from "../controller/deal.controller.js";
 import { createDealCategory, updateDealCategory, deleteDealCategory } from "../controller/dealCategory.controller.js";
 import {
@@ -14,6 +14,8 @@ import {
 import { getSettings, updateSettings } from "../controller/settings.controller.js";
 import { getPlatformPricing, updatePlatformPricing, getAllSubscriptions, getAllDealPayments } from "../controller/platformPricing.controller.js";
 import { updateBadgePricing, getAdminBadgeOrders } from "../controller/access.controller.js";
+import { validateBody } from "../middlewares/validateBody.js";
+import { createUserByAdminSchema, updateUserRoleSchema } from "../validators/adminUser.validator.js";
 
 const router = Router();
 
@@ -21,7 +23,9 @@ const router = Router();
 router.use(authenticate, requireRole("admin", "super_admin"));
 
 router.get("/users", getAllUsers);
-router.patch("/users/:id/role", updateUserRole);
+// Rôles d'administration : contrôle super administrateur dans le service (assertCanAssignRole).
+router.post("/users", validateBody(createUserByAdminSchema), createUserByAdmin);
+router.patch("/users/:id/role", validateBody(updateUserRoleSchema), updateUserRole);
 router.delete("/users/:id", deleteUser);
 router.get("/events", getAllAdminEvents);
 router.patch("/events/:id/status", updateEventStatus);
